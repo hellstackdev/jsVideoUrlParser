@@ -38,22 +38,24 @@
     "@babel/eslint-parser": "^7.16.3",
     "@babel/preset-env": "^7.9.0",
     "@rollup/plugin-babel": "^5.3.0",
-    "@rollup/plugin-commonjs": "^11.0.2",
-    "@rollup/plugin-node-resolve": "^7.1.1",
-    "babel-preset-minify": "^0.5.1",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^8.2.0",
     "eslint-plugin-jest": "^23.8.2",
-    "jest": "^26.6.3",
-    "jest-expect-message": "^1.0.2",
-    "rollup": "^2.2.0",
-    "rollup-plugin-terser": "^7.0.2",
-    "typescript": "^3.9.7"
+    "typescript": "^5.9.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plus": "1.10.0",
+    "vitest": "5.1.2"
   },
   "scripts": {
-    "test": "jest --coverage --config jestconfig.js",
-    "build": "rollup -c rollup.config.js",
+    "test": "vp test run --coverage",
+    "build": "vp pack",
     "lint": "eslint . --fix",
     "lintdryfix": "eslint . --fix-dry-run",
-    "all": "npm audit && npm run test && npm run lint && npm run build"
+    "all": "npm audit && npm run test && npm run lint && npm run build",
+    "prepare": "vp config"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vitest": "5.1.2"
   }
 }
