@@ -2,9 +2,10 @@
   "name": "js-video-url-parser",
   "version": "0.5.1",
   "description": "A parser to extract provider, video id, starttime and others from YouTube, Vimeo, ... urls",
-  "main": "lib/index.js",
-  "browser": "dist/jsVideoUrlParser.js",
-  "types": "lib",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "browser": "./dist/index.umd.js",
+  "types": "./src/index.d.ts",
   "repository": {
     "type": "git",
     "url": "https://github.com/hellstackdev/jsVideoUrlParser.git"
@@ -37,10 +38,15 @@
     "url": "https://github.com/hellstackdev/jsVideoUrlParser/issues"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/**/*.d.ts"
   ],
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -54,13 +60,7 @@
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.17",
-    "@babel/eslint-parser": "^7.29.17",
-    "@babel/preset-env": "^7.29.17",
-    "@rollup/plugin-babel": "^5.3.1",
     "@vitest/coverage-v8": "5.1.2",
-    "eslint": "^8.57.1",
-    "eslint-plugin-jest": "^23.20.0",
     "typescript": "^5.9.3",
     "vite-plus": "catalog:",
     "vitest": "5.1.2"

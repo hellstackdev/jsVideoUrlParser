@@ -2,7 +2,7 @@
   "name": "js-video-url-parser",
   "version": "0.5.1",
   "homepage": "https://github.com/Zod-/jsVideoUrlParser",
-  "main": "dist/jsVideoUrlParser.js",
+  "main": "dist/index.umd.js",
   "authors": [{
     "name": "Julian Hangstörfer",
     "email": "jhangstoerfer@gmail.com"
