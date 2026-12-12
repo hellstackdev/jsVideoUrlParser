@@ -14,24 +14,27 @@ export default defineConfig({
   },
   lint: {
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
-    rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+    rules: {
+      'vite-plus/prefer-vite-plus-imports': 'error',
+      'no-var': 'error',
+      'prefer-const': 'error',
+    },
     options: { typeAware: true, typeCheck: true },
   },
   pack: {
-    entry: 'src/index.js',
+    entry: 'src/index.ts',
     format: ['esm', 'cjs', 'umd'],
     globalName: 'urlParser',
     platform: 'neutral',
     outDir: 'dist',
     sourcemap: true,
     target: 'es2015',
-    dts: false,
+    dts: true,
   },
   test: {
-    globals: true,
-    include: ['tests/**/*.test.js'],
+    include: ['tests/**/*.test.ts'],
     coverage: {
-      include: ['src/**/*.js'],
+      include: ['src/**/*.ts'],
       reporter: ['text'],
     },
   },
