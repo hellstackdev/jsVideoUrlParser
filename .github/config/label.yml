@@ -4,16 +4,7 @@ Actions:
 
 Test:
   - changed-files:
-      - any-glob-to-any-file:
-          [
-            'src/**/*.spec.js',
-            'src/**/*.spec.ts',
-            'src/**/*.test.js',
-            'src/**/*.test.ts',
-            'src/**/__tests__/**/*',
-            '__tests__/**/*',
-            'test/**/*',
-          ]
+      - any-glob-to-any-file: ['tests/**/*', '__tests__/**/*', 'test/**/*']
 
 Documentation:
   - changed-files:

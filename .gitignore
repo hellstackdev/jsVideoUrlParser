@@ -368,3 +368,5 @@ dist
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/git,deno,node,dotenv,intellij+all,visualstudiocode,test,ssh,certificates
+
+!/tests/

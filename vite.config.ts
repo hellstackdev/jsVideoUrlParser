@@ -1,4 +1,3 @@
-import babel from '@rollup/plugin-babel';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
@@ -7,7 +6,7 @@ export default defineConfig({
   },
   fmt: {
     arrowParens: 'avoid',
-    ignorePatterns: ['.babelrc', '.eslintrc.js', 'package.json', 'README.md', 'bower.json', 'dist/**', 'lib/**'],
+    ignorePatterns: ['package.json', 'README.md', 'bower.json', 'dist/**', 'coverage/**'],
     printWidth: 120,
     semi: true,
     singleQuote: true,
@@ -18,47 +17,21 @@ export default defineConfig({
     rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
     options: { typeAware: true, typeCheck: true },
   },
-  pack: [
-    {
-      entry: 'lib/index.js',
-      format: 'umd',
-      globalName: 'urlParser',
-      platform: 'browser',
-      outDir: 'dist',
-      clean: false,
-      outputOptions: { entryFileNames: 'jsVideoUrlParser.js' },
-      plugins: [
-        babel({
-          babelHelpers: 'bundled',
-          babelrc: false,
-          configFile: false,
-          presets: [['@babel/env', { modules: false }]],
-        }),
-      ],
-    },
-    {
-      entry: 'lib/index.js',
-      format: 'umd',
-      globalName: 'urlParser',
-      platform: 'browser',
-      outDir: 'dist',
-      clean: false,
-      minify: true,
-      outputOptions: { entryFileNames: 'jsVideoUrlParser.min.js' },
-      plugins: [
-        babel({
-          babelHelpers: 'bundled',
-          babelrc: false,
-          configFile: false,
-          presets: [['@babel/env', { modules: false }]],
-        }),
-      ],
-    },
-  ],
+  pack: {
+    entry: 'src/index.js',
+    format: ['esm', 'cjs', 'umd'],
+    globalName: 'urlParser',
+    platform: 'neutral',
+    outDir: 'dist',
+    sourcemap: true,
+    target: 'es2015',
+    dts: false,
+  },
   test: {
     globals: true,
+    include: ['tests/**/*.test.js'],
     coverage: {
-      exclude: ['lib/**/*.test.js'],
+      include: ['src/**/*.js'],
       reporter: ['text'],
     },
   },
