@@ -1,5 +1,4 @@
 import { combineParams } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class TikTok implements Provider {
@@ -51,5 +50,3 @@ export default class TikTok implements Provider {
     return url;
   }
 }
-
-parser.bind(new TikTok());

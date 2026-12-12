@@ -1,5 +1,4 @@
 import { combineParams } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class Loom implements Provider {
@@ -52,5 +51,3 @@ export default class Loom implements Provider {
     return this.createUrl('//loom.com/embed/', vi, params);
   }
 }
-
-parser.bind(new Loom());

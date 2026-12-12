@@ -1,5 +1,4 @@
 import { combineParams, getTime } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class Wistia implements Provider {
@@ -108,5 +107,3 @@ export default class Wistia implements Provider {
     return 'https://fast.wistia.com/embed/medias/' + vi.id + '.jsonp';
   }
 }
-
-parser.bind(new Wistia());

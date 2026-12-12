@@ -25,6 +25,10 @@ export interface Provider {
   parse?(url: string, params: UrlParameters): VideoInfo | undefined;
 }
 
+export interface UrlParserConfig {
+  providers?: readonly Provider[];
+}
+
 export interface ParserOptions {
   videoInfo: VideoInfo;
   params?: 'internal' | UrlParameters;

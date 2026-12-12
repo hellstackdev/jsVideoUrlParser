@@ -22,9 +22,8 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   pack: {
-    entry: 'src/index.ts',
-    format: ['esm', 'cjs', 'umd'],
-    globalName: 'urlParser',
+    entry: ['src/index.ts', 'src/core.ts', 'src/provider/*.ts'],
+    format: ['esm', 'cjs'],
     platform: 'neutral',
     outDir: 'dist',
     sourcemap: true,

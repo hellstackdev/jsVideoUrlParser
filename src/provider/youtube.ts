@@ -1,5 +1,4 @@
 import { combineParams, getTime } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class YouTube implements Provider {
@@ -203,5 +202,3 @@ export default class YouTube implements Provider {
     return this.createImageUrl('https://img.youtube.com/vi/', vi, params);
   }
 }
-
-parser.bind(new YouTube());
