@@ -1,5 +1,4 @@
 import { combineParams, getTime } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class Dailymotion implements Provider {
@@ -72,5 +71,3 @@ export default class Dailymotion implements Provider {
     return this.createUrl('https://www.dailymotion.com/thumbnail/video/', vi, params);
   }
 }
-
-parser.bind(new Dailymotion());

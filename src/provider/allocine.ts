@@ -1,4 +1,3 @@
-import parser from '../base.js';
 import type { FormatHandler, Provider, VideoInfo } from '../types.js';
 
 export default class Allocine implements Provider {
@@ -40,5 +39,3 @@ export default class Allocine implements Provider {
     return 'https://player.allocine.fr/' + vi.id + '.html';
   }
 }
-
-parser.bind(new Allocine());

@@ -1,5 +1,4 @@
 import { combineParams, getTime } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class Twitch implements Provider {
@@ -147,5 +146,3 @@ export default class Twitch implements Provider {
     return url;
   }
 }
-
-parser.bind(new Twitch());

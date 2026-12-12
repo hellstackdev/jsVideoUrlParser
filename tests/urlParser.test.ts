@@ -33,23 +33,27 @@ test('UrlParser: undefined', () => {
   expect(new UrlParser().create({ videoInfo: {} })).toBe(undefined);
 });
 
-test('UrlParser: register foo plugin', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+test('UrlParser: construct with a provider', () => {
+  const parser = new UrlParser({ providers: [new Foo()] });
 
-  expect(parser.plugins).toHaveProperty('foo');
+  expect(parser.parse('https://abc.foo.def')?.provider).toBe('foo');
+});
+
+test('UrlParser: register a provider on an instance', () => {
+  const parser = new UrlParser();
+  parser.register(new Foo());
+
+  expect(parser.parse('https://abc.foo.def')?.provider).toBe('foo');
 });
 
 test('UrlParser: parse invalid url', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+  const parser = new UrlParser({ providers: [new Foo()] });
 
   expect(parser.parse('abc.def')).toBeUndefined();
 });
 
 test('UrlParser: parse urls handled by foo plugin', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+  const parser = new UrlParser({ providers: [new Foo()] });
 
   expect(parser.parse('http://bar.def')?.provider).toBe('foo');
   expect(parser.parse('https://abc.foo.def/ghi')?.provider).toBe('foo');
@@ -57,8 +61,7 @@ test('UrlParser: parse urls handled by foo plugin', () => {
 });
 
 test('UrlParser: create with known provider and format', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+  const parser = new UrlParser({ providers: [new Foo()] });
 
   const obj = {
     videoInfo: {
@@ -70,8 +73,7 @@ test('UrlParser: create with known provider and format', () => {
 });
 
 test('UrlParser: create with unknown format', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+  const parser = new UrlParser({ providers: [new Foo()] });
 
   const obj = {
     videoInfo: {
@@ -83,8 +85,7 @@ test('UrlParser: create with unknown format', () => {
 });
 
 test('UrlParser: try to create with unknown provider', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+  const parser = new UrlParser({ providers: [new Foo()] });
 
   const obj = {
     videoInfo: {
@@ -95,8 +96,7 @@ test('UrlParser: try to create with unknown provider', () => {
 });
 
 test('UrlParser: create with internal params', () => {
-  const parser = new UrlParser();
-  parser.bind(new Foo());
+  const parser = new UrlParser({ providers: [new Foo()] });
 
   const obj: ParserOptions = {
     videoInfo: {
@@ -111,15 +111,13 @@ test('UrlParser: create with internal params', () => {
 });
 
 test('UrlParser: plugin with no parse', () => {
-  const parser = new UrlParser();
-  parser.bind(new NoParser());
+  const parser = new UrlParser({ providers: [new NoParser()] });
 
   expect(parser.parse('http://abc.com')).toBeUndefined();
 });
 
 test('UrlParser: plugin with no create', () => {
-  const parser = new UrlParser();
-  parser.bind(new NoParser());
+  const parser = new UrlParser({ providers: [new NoParser()] });
 
   const obj = {
     videoInfo: {
@@ -127,4 +125,18 @@ test('UrlParser: plugin with no create', () => {
     },
   };
   expect(parser.create(obj)).toBeUndefined();
+});
+
+test('UrlParser: reject duplicate provider names and aliases', () => {
+  expect(() => new UrlParser({ providers: [new Foo(), new Foo()] })).toThrow(
+    'Provider name or alias "foo" is already registered',
+  );
+});
+
+test('UrlParser: provider registrations are isolated between instances', () => {
+  const withFoo = new UrlParser({ providers: [new Foo()] });
+  const withoutFoo = new UrlParser();
+
+  expect(withFoo.parse('https://abc.foo.def')?.provider).toBe('foo');
+  expect(withoutFoo.parse('https://abc.foo.def')).toBeUndefined();
 });

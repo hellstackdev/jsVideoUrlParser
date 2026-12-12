@@ -4,7 +4,6 @@
   "description": "A parser to extract provider, video id, starttime and others from YouTube, Vimeo, ... urls",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
-  "browser": "./dist/index.umd.js",
   "types": "./dist/index.d.ts",
   "repository": {
     "type": "git",
@@ -40,6 +39,7 @@
   "files": [
     "dist"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": {
@@ -49,6 +49,26 @@
       "require": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.mts",
+        "default": "./dist/core.mjs"
+      },
+      "require": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      }
+    },
+    "./providers/*": {
+      "import": {
+        "types": "./dist/provider/*.d.mts",
+        "default": "./dist/provider/*.mjs"
+      },
+      "require": {
+        "types": "./dist/provider/*.d.ts",
+        "default": "./dist/provider/*.js"
       }
     },
     "./package.json": "./package.json"

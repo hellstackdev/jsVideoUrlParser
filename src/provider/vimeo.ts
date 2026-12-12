@@ -1,5 +1,4 @@
 import { combineParams, getTime } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class Vimeo implements Provider {
@@ -93,5 +92,3 @@ export default class Vimeo implements Provider {
     return this.createUrl('//player.vimeo.com/video/', vi, params, 'embed');
   }
 }
-
-parser.bind(new Vimeo());

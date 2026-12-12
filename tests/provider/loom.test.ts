@@ -4,9 +4,7 @@ import UrlParser from '../../src/urlParser.js';
 import { testUrls } from '../testUrls.js';
 
 const newParser = () => {
-  const parser = new UrlParser();
-  parser.bind(new Loom());
-  return parser;
+  return new UrlParser({ providers: [new Loom()] });
 };
 
 test('Loom: undefined', () => {

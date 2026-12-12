@@ -1,5 +1,4 @@
 import { combineParams } from '../util.js';
-import parser from '../base.js';
 import type { FormatHandler, Provider, UrlParameters, VideoInfo } from '../types.js';
 
 export default class TeacherTube implements Provider {
@@ -109,5 +108,3 @@ export default class TeacherTube implements Provider {
     return url;
   }
 }
-
-parser.bind(new TeacherTube());

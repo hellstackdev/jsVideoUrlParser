@@ -1,5 +1,5 @@
 import { getQueryParams } from './util.js';
-import type { ParserOptions, Provider, VideoInfo } from './types.js';
+import type { ParserOptions, Provider, UrlParserConfig, VideoInfo } from './types.js';
 
 const isVideoInfo = (value: unknown): value is VideoInfo => typeof value === 'object' && value !== null;
 
@@ -7,13 +7,17 @@ const isParserOptions = (value: unknown): value is ParserOptions =>
   typeof value === 'object' && value !== null && 'videoInfo' in value && isVideoInfo(value.videoInfo);
 
 export default class UrlParser {
-  readonly plugins: Record<string, Provider> = Object.create(null) as Record<string, Provider>;
+  private readonly plugins = new Map<string, Provider>();
 
-  constructor() {
+  constructor({ providers = [] }: UrlParserConfig = {}) {
     this.parseProvider = this.parseProvider.bind(this);
     this.parse = this.parse.bind(this);
-    this.bind = this.bind.bind(this);
+    this.register = this.register.bind(this);
     this.create = this.create.bind(this);
+
+    for (const provider of providers) {
+      this.register(provider);
+    }
   }
 
   parseProvider(url: string): string | undefined {
@@ -30,7 +34,7 @@ export default class UrlParser {
     if (!providerName) {
       return undefined;
     }
-    const plugin = this.plugins[providerName];
+    const plugin = this.plugins.get(providerName);
     if (!plugin?.parse) {
       return undefined;
     }
@@ -47,10 +51,22 @@ export default class UrlParser {
     return result;
   }
 
-  bind(plugin: Provider): void {
-    this.plugins[plugin.provider] = plugin;
-    for (const alternative of plugin.alternatives ?? []) {
-      this.plugins[alternative] = plugin;
+  register(provider: Provider): void {
+    const names = [provider.provider, ...(provider.alternatives ?? [])];
+    const uniqueNames = new Set(names);
+
+    if (uniqueNames.size !== names.length) {
+      throw new Error(`Provider "${provider.provider}" declares duplicate names or aliases`);
+    }
+
+    for (const name of names) {
+      if (this.plugins.has(name)) {
+        throw new Error(`Provider name or alias "${name}" is already registered`);
+      }
+    }
+
+    for (const name of names) {
+      this.plugins.set(name, provider);
     }
   }
 
@@ -62,7 +78,7 @@ export default class UrlParser {
     }
 
     const { videoInfo } = options;
-    const plugin = videoInfo.provider ? this.plugins[videoInfo.provider] : undefined;
+    const plugin = videoInfo.provider ? this.plugins.get(videoInfo.provider) : undefined;
     if (!plugin?.formats) {
       return undefined;
     }
